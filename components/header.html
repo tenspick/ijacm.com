@@ -1,0 +1,392 @@
+<style>
+    /* ================= THEME VARIABLES ================= */
+    :root {
+        --bg-dark: #0b2b4a;
+        --bg-darker: #061d33;
+        --secondary: #00bcd4;
+        --secondary-hover: #40c4ff;
+        --text-color: #ffffff;
+        --shadow-glow: 0 0 15px rgba(0, 188, 212, 0.4);
+        --glass-bg: rgba(6, 29, 51, 0.85);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ================= HEADER (Unified) ================= */
+    .header {
+        min-height: 90px;
+        display: flex;
+        padding: 0 40px;
+        align-items: center;
+        background: var(--bg-dark);
+        justify-content: space-between;
+        transition: var(--transition);
+        box-sizing: border-box;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        position: relative;
+        z-index: 1001;
+        /* Above Navbar */
+    }
+
+    .logo img {
+        height: 75px;
+        width: auto;
+        filter: drop-shadow(0 0 8px rgba(0, 188, 212, 0.4));
+        transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .logo img:hover {
+        transform: scale(1.08);
+        filter: drop-shadow(0 0 18px rgba(0, 188, 212, 0.8));
+    }
+
+    .title {
+        flex: 1;
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .title h1 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        color: white;
+        line-height: 1.25;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .title span {
+        color: var(--secondary);
+        display: inline-block;
+        font-size: 0.9em;
+        margin-top: 4px;
+        font-weight: 800;
+    }
+
+    /* HEADER SUBMIT BUTTON REMOVED IN FAVOR OF NAV BAR or KEEP? 
+       User removed it in previous paste? No, user kept it in the <head> style but removed from HTML?
+       Let's check user's HTML in Step 48... 
+       User's HTML in Step 48: <header class="header"> <div class="logo">...</div> <div class="title">...</div> </header>
+       Wait, the user REMOVED the submit button div from the HTML structure in Step 48! 
+       So I will not put it back unless asked.
+    */
+
+    /* ================= NAVBAR (Glassmorphism & Sticky) ================= */
+    .navbar {
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        height: 60px;
+        display: flex;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        padding: 0 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-container {
+        max-width: 1200px;
+        width: 100%;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        /* Slightly tighter */
+        justify-content: center;
+    }
+
+    .nav-container a {
+        color: rgba(255, 255, 255, 0.85);
+        /* Slightly muted for premium feel */
+        font-size: 15px;
+        font-weight: 500;
+        padding: 8px 16px;
+        text-decoration: none;
+        transition: var(--transition);
+        white-space: nowrap;
+        border-radius: 50px;
+        /* Pill shape hover */
+        position: relative;
+    }
+
+    .nav-container a:hover,
+    .nav-container a.active {
+        color: #fff;
+        background: rgba(0, 188, 212, 0.15);
+        /* Subtle cyan bg */
+        box-shadow: 0 0 15px rgba(0, 188, 212, 0.1);
+    }
+
+    .nav-container a.active {
+        color: var(--secondary);
+        font-weight: 600;
+    }
+
+    .nav-home i {
+        margin-right: 5px;
+    }
+
+    /* Dropdown Logic */
+    .dropdown {
+        position: relative;
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        width: 250px;
+        background: #082038;
+        /* Solid dark for readable dropdown */
+        padding: 8px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .dropdown-menu::before {
+        content: '';
+        position: absolute;
+        top: -6px;
+        left: 50%;
+        transform: translateX(-50%) rotate(45deg);
+        width: 12px;
+        height: 12px;
+        background: #082038;
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .dropdown:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(10px);
+    }
+
+    .dropdown-menu a {
+        text-align: left;
+        padding: 10px 16px;
+        font-size: 14px;
+        color: #ccc;
+        border-radius: 8px;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .dropdown-menu a:hover {
+        padding-left: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--secondary);
+    }
+
+    /* Mobile Toggle */
+    .menu-toggle {
+        display: none;
+        font-size: 22px;
+        color: #fff;
+        cursor: pointer;
+        padding: 10px;
+        border-radius: 8px;
+        transition: background 0.3s;
+    }
+
+    .menu-toggle:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ================= RESPONSIVE VIEW ================= */
+    @media (max-width: 1100px) {
+        .nav-container a {
+            font-size: 14px;
+            padding: 8px 10px;
+        }
+
+        .header {
+            padding: 0 20px;
+        }
+    }
+
+    @media (max-width: 900px) {
+        .header {
+            flex-direction: column;
+            height: auto;
+            padding: 15px 20px 20px 20px;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 65px;
+        }
+
+        .title h1 {
+            font-size: 18px;
+            line-height: 1.4;
+        }
+
+        .title span {
+            display: block;
+        }
+
+        .navbar {
+            justify-content: space-between;
+            background: rgba(6, 29, 51, 0.95);
+        }
+
+        .menu-toggle {
+            display: block;
+        }
+
+        .nav-container {
+            position: fixed;
+            top: 60px;
+            /* Below Navbar */
+            right: 0;
+            left: auto;
+            /* Slide from right usually better or left */
+            width: 100%;
+            height: 0;
+            /* Animate height instead of left */
+            background: #051626;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 0;
+            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container.active {
+            height: calc(100vh - 60px);
+            overflow-y: auto;
+        }
+
+        .nav-container a,
+        .dropdown {
+            width: 100%;
+            box-sizing: border-box;
+            border-radius: 0;
+            display: block;
+            text-align: left;
+        }
+
+        .nav-container a {
+            padding: 16px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 16px;
+        }
+
+        .nav-container a:hover,
+        .nav-container a.active {
+            background: rgba(255, 255, 255, 0.03);
+            box-shadow: none;
+            color: var(--secondary);
+            padding-left: 35px;
+            /* Indent on hover */
+        }
+
+        .dropdown>a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dropdown-menu {
+            position: static;
+            transform: none;
+            width: 100%;
+            opacity: 1;
+            visibility: visible;
+            display: none;
+            background: #030e1a;
+            /* Even darker for nested */
+            box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: none;
+            border-radius: 0;
+            padding: 0;
+        }
+
+        .dropdown-menu::before {
+            display: none;
+        }
+
+        .dropdown.open .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            padding: 14px 20px 14px 50px;
+            /* Deep indent */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            font-size: 15px;
+        }
+    }
+</style>
+
+<header class="header">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <div class="logo">
+        <a href="index.html">
+            <img src="assets/logo.png" alt="Scholar Sphere Publications Logo">
+        </a>
+    </div>
+
+    <div class="title">
+        <h1>
+            International Journal of Advanced Computing and Mechanical Systems
+            <span>(IJACM)</span>
+        </h1>
+    </div>
+
+    <!-- Submit Button Removed as per latest user design choice -->
+</header>
+
+<nav class="navbar">
+    <div class="menu-toggle" id="mobile-toggle">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <div class="nav-container" id="nav-menu">
+        <a href="index.html" class="nav-home">
+            <i class="fas fa-home"></i> Home
+        </a>
+
+        <a href="pages/about.html">About Journal</a>
+        <a href="pages/aims-scope.html">Aims & Scope</a>
+        <a href="pages/editorial-board.html">Editorial Board</a>
+
+        <div class="dropdown">
+            <a href="javascript:void(0)" class="dropbtn">Guidelines <i class="fas fa-caret-down"></i></a>
+            <div class="dropdown-menu">
+                <a href="pages/author-guidelines.html">Author Guidelines</a>
+                <a href="pages/peer-review.html">Peer Review Policy</a>
+                <a href="pages/reviewer-guidelines.html">Reviewer Guidelines</a>
+                <a href="pages/publication-ethics.html">Publication Ethics</a>
+                <a href="pages/plagiarism-policy.html">Plagiarism Policy</a>
+                <a href="pages/open-access-policy.html">Open Access Policy</a>
+                <a href="pages/copyright.html">Copyright & Licensing</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <a href="javascript:void(0)" class="dropbtn">Articles <i class="fas fa-caret-down"></i></a>
+            <div class="dropdown-menu">
+                <a href="pages/current-issue.html">Current Issue</a>
+                <a href="pages/previous-volume.html">Previous Volumes</a>
+            </div>
+        </div>
+
+        <a href="pages/publication-fee.html">Publication Fee</a>
+        <a href="pages/contact.html">Contact</a>
+    </div>
+</nav>
